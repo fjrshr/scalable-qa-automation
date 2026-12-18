@@ -44,5 +44,5 @@ flowchart TD
 ## Outcome
 
 - One source of truth for conventions.
-- 31+ heterogeneous apps share the same automation backbone.
+- 40+ heterogeneous apps (4,000+ test scenarios) share the same automation backbone.
 - New apps onboard via a single adoption script.

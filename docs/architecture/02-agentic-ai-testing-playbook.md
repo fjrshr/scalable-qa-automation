@@ -20,12 +20,13 @@
 
 ## Guardrails
 
-- AI output is always reviewed by a human QA engineer.
+- Human-in-the-Loop (HITL) Draft-Review gate: AI proposes structure (Single TC vs. Multi-TC/Suite), steps, and test data for QA approval before writing or running scripts.
+- Real-UI & anti-false-positive validation: full page-load/`networkidle` waits, dynamic popup/obstacle dismissal, and rendered-content verification (catching HTTP 200 error pages).
 - Generated test cases must pass a naming and coverage checklist.
 - Self-healing changes require approval before commit.
 
 ## Result
 
-- Test creation time: 20 minutes → 5 minutes per use case.
-- Tester throughput: 7 → 25 test cases per tester per night.
-- Automation coverage on critical journeys: 85%+.
+- Test creation time: 20 minutes → ~2 minutes per test case (up to 90% reduction; 10–40s AI failure triage).
+- Tester throughput: 7 → 25 test cases per tester per day (3.5x improvement).
+- Automation coverage on critical journeys: 85%+ (up to 100% on key web touchpoints).

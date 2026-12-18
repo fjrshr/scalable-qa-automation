@@ -6,17 +6,18 @@ A public reference architecture for scalable test automation across large mobile
 
 ## Architecture at a glance
 
-- **Hub-and-Spoke distribution** — shared automation backbone (keywords, listeners, conventions) distributed to 31+ application repositories via Git submodules.
+- **Hub-and-Spoke distribution** — shared automation backbone (keywords, listeners, conventions) distributed to 40+ application repositories (4,000+ test scenarios) via Git submodules.
 - **Namespace isolation** — all shared content lives under a dedicated namespace so it never collides with local team assets.
-- **Agentic AI lifecycle** — AI-assisted requirement analysis, test-case generation, self-healing automation, and defect traceability.
-- **MCP integration layer** — connects Playwright and mobile device farms into AI agent workflows for real-time locator verification.
+- **Agentic AI lifecycle & HITL guardrails** — AI-assisted requirement analysis, human-in-the-loop Draft-Review approval gates, test-case generation, self-healing automation, real-UI anti-false-positive validation, and defect traceability.
+- **MCP & real-device layer** — connects Playwright (Chrome & Firefox), Android ADB, wireless iOS (CoreDevice/WDA), and Atlassian/Figma knowledge sources into AI agent workflows.
+- **Stakeholder evidence reporting** — ultra-lightweight (~75% compressed, `<1 MB`) standalone HTML reports with WebP screenshots, Safari-ready H.264 video, and async email acknowledgment.
 
 ## Impact metrics
 
-- 31+ apps on a single automation backbone
-- 85%+ automation coverage on critical user journeys
-- 75% reduction in test creation time (20 min → 5 min per use case)
-- 3.5x tester throughput improvement (7 → 25 test cases per tester per night)
+- 40+ apps (4,000+ test scenarios) on a single automation backbone
+- 85%+ automation coverage on critical user journeys (up to 100% on key web touchpoints)
+- Up to 90% reduction in test creation time (20 min → ~2 min per test case; 10–40s AI failure triage)
+- 3.5x tester throughput improvement (7 → 25 test cases per tester per day)
 
 ## Repository layout
 
@@ -55,7 +56,7 @@ scalable-qa-automation/
 
 ## Tech stack
 
-Katalon Studio · Appium · Playwright · Selenium · API Testing · Jenkins · GitLab CI · Docker · GitHub Actions · Java · Groovy · Python · TypeScript · MCP
+Playwright (Chrome & Firefox) · Appium (Android & iOS WDA/CoreDevice) · Katalon Studio · Selenium · API & DB Testing · Python (FastAPI) · Node.js · Java · Groovy · TypeScript · Jenkins · GitLab CI · Docker · GitHub Actions · SSE · SQLite · FFmpeg · MCP
 
 ## License
 
