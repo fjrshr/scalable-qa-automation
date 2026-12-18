@@ -271,6 +271,15 @@ function renderHtml(sizeLabel) {
   .btn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:9px;border:1px solid var(--border);background:var(--card);color:var(--ink);font-size:12px;font-weight:600;text-decoration:none;cursor:pointer}
   .btn:hover{border-color:var(--accent);color:var(--accent)}
   .btn.accent{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+  .theme-btn{width:34px;height:34px;padding:0;justify-content:center}
+  .theme-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .theme-btn .ic-sun{display:none}
+  :root[data-theme="dark"] .theme-btn .ic-moon{display:none}
+  :root[data-theme="dark"] .theme-btn .ic-sun{display:block}
+  @media(prefers-color-scheme:dark){
+    :root:not([data-theme="light"]) .theme-btn .ic-moon{display:none}
+    :root:not([data-theme="light"]) .theme-btn .ic-sun{display:block}
+  }
   .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
   @media(max-width:720px){.kpis{grid-template-columns:repeat(2,1fr)}}
   .kpi{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
@@ -331,9 +340,11 @@ function renderHtml(sizeLabel) {
     </div>
     <div class="actions">
       <a class="btn accent" href="https://fjrshr.github.io/qa-portfolio/">← Back to Portfolio</a>
-      <a class="btn" href="https://github.com/fjrshr/scalable-qa-automation" target="_blank" rel="noopener">View Source</a>
       ${hasRawReport ? '<a class="btn" href="raw/index.html" target="_blank" rel="noopener">Raw Playwright Report</a>' : ''}
-      <button class="btn" id="thBtn" type="button" onclick="toggleTheme()">Theme</button>
+      <button class="btn theme-btn" id="thBtn" type="button" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="ic-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
     </div>
   </header>
 
@@ -372,7 +383,7 @@ function renderHtml(sizeLabel) {
   </main>
 
   <footer class="foot">
-    Generated automatically by GitHub Actions CI · Built by <a href="https://fjrshr.github.io/qa-portfolio/">Fajri Sukma Ashari</a> (Senior SDET)
+    Generated automatically by GitHub Actions CI · Built by <a href="https://fjrshr.github.io/qa-portfolio/">Fajri Sukma Ashari</a> (Senior SDET) · <a href="https://github.com/fjrshr/scalable-qa-automation" target="_blank" rel="noopener">GitHub Repo</a>
   </footer>
 </div>
 
